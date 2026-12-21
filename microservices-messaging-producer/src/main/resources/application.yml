@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: microservices-messaging-producer
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:admin}
+    port: ${RABBITMQ_PORT:5672}
+    listener:
+      simple:
+        default-requeue-rejected: false
+server:
+  port: ${SERVER_PORT:8081}
+app:
+  rabbitmq:
+    exchange: user.exchange
+    queue: user.queue
+    routingkey: user.routingkey
